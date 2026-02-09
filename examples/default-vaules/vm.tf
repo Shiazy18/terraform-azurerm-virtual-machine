@@ -5,12 +5,12 @@ resource "random_password" "password" {
 }
 
 module "new-vm" {
-    source = "../.."
-    subnet_name = "tf-test-vm-subnet"
-    vnet_rg_name = "tf-test-network-rg"
-    virtual_network_name = "tf-test-vnet"
-    location = "eastus"
-    resource_group_name = "tf-test-compute-rg"
-    vm_name = "tf-test-vm"
-    admin_password = random_password.password.result  
+  source               = "../.."
+  subnet_name          = "tf-test-vnet"
+  vnet_rg_name         = "tf-test-rg"
+  virtual_network_name = "tf-test-vnet"
+  location             = "centralindia"
+  resource_group_name  = "tf-test-rg"
+  vm_name              = "tf-test-vm"
+  admin_password       = random_password.password.result
 }
